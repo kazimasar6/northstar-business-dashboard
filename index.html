@@ -1,863 +1,129 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>North Star - Business Dashboard</title>
-
+<title>Northstar — Business Dashboard</title>
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
-
-body {
-    background: #92afa3;
-    padding: 25px;
-    color: #26332f;
-}
-
-.dashboard {
-    max-width: 1400px;
-    min-height: 720px;
-    margin: auto;
-    background: #fff;
-    border-radius: 22px;
-    padding: 15px;
-    display: flex;
-    gap: 10px;
-    box-shadow: 0 5px 25px #61796f55;
-}
-
-/* SIDEBAR */
-
-.sidebar {
-    width: 190px;
-    min-width: 190px;
-    padding: 12px;
-    border-right: 1px solid #eee;
-}
-
-.logo {
-    font-size: 16px;
-    font-weight: bold;
-    margin-bottom: 25px;
-}
-
-.profile {
-    background: #182e28;
-    color: white;
-    padding: 15px 10px;
-    border-radius: 12px;
-    margin-bottom: 25px;
-    font-size: 13px;
-}
-
-.profile small {
-    color: #aabbb4;
-}
-
-.sidebar h5 {
-    color: #89948e;
-    font-size: 10px;
-    margin: 20px 0 10px;
-}
-
-.nav a {
-    display: block;
-    padding: 11px 9px;
-    margin: 4px 0;
-    text-decoration: none;
-    color: #39453f;
-    font-size: 12px;
-    border-radius: 7px;
-    cursor: pointer;
-}
-
-.nav a:hover,
-.nav a.active {
-    background: #1689cf;
-    color: white;
-}
-
-.sidebar-bottom {
-    margin-top: 120px;
-    font-size: 12px;
-}
-
-.sidebar-bottom p {
-    padding: 9px 0;
-    cursor: pointer;
-}
-
-/* MAIN CONTENT */
-
-.main {
-    flex: 1;
-    min-width: 0;
-}
-
-.topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 8px 10px 18px;
-    gap: 12px;
-}
-
-.breadcrumb {
-    font-size: 11px;
-    color: #929a95;
-}
-
-.topbar h2 {
-    font-size: 22px;
-    margin-top: 5px;
-}
-
-.search {
-    width: 230px;
-    padding: 11px;
-    border: none;
-    background: #f1f3f3;
-    border-radius: 8px;
-    outline: none;
-}
-
-.top-actions {
-    display: flex;
-    gap: 15px;
-    font-size: 12px;
-}
-
-/* STAT CARDS */
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 9px;
-    margin-bottom: 10px;
-}
-
-.stat-card {
-    border: 1px solid #eceeed;
-    border-radius: 10px;
-    padding: 16px 12px;
-    min-width: 0;
-}
-
-.stat-card p {
-    font-size: 11px;
-    color: #727c76;
-}
-
-.stat-card h2 {
-    font-size: clamp(16px, 2vw, 23px);
-    margin: 12px 0 7px;
-}
-
-.stat-card small {
-    color: #5b9871;
-    font-size: 10px;
-}
-
-/* CHART SECTION */
-
-.charts {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    gap: 10px;
-    margin-bottom: 10px;
-}
-
-.panel {
-    background: white;
-    border: 1px solid #eceeed;
-    border-radius: 12px;
-    padding: 18px;
-    min-width: 0;
-}
-
-.panel-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 15px;
-    gap: 8px;
-}
-
-.panel-header h3 {
-    font-size: 14px;
-}
-
-select {
-    border: none;
-    background: #183b30;
-    color: white;
-    padding: 8px;
-    border-radius: 6px;
-    font-size: 11px;
-}
-
-.revenue-number {
-    font-size: 23px;
-    font-weight: bold;
-    margin-bottom: 10px;
-}
-
-/* REVENUE SVG CHART */
-
-.chart {
-    width: 100%;
-    height: 190px;
-}
-
-.chart svg {
-    width: 100%;
-    height: 100%;
-}
-
-.days {
-    display: flex;
-    justify-content: space-around;
-    font-size: 10px;
-    color: #7b8580;
-}
-
-/* CIRCULAR CHART */
-
-.insight {
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
-.insight-list {
-    font-size: 12px;
-    line-height: 2.5;
-}
-
-.insight-list strong {
-    font-size: 17px;
-}
-
-.circle-chart {
-    width: 175px;
-    height: 175px;
-    position: relative;
-}
-
-.circle-chart svg {
-    width: 100%;
-    height: 100%;
-    transform: rotate(-90deg);
-}
-
-.circle-chart circle {
-    fill: none;
-    stroke-width: 10;
-}
-
-.circle-chart .base {
-    stroke: #e9ece9;
-}
-
-.circle-chart .pink {
-    stroke: #e77bc5;
-    stroke-dasharray: 190 440;
-}
-
-.circle-chart .orange {
-    stroke: #f4b65c;
-    stroke-dasharray: 105 440;
-    stroke-dashoffset: -195;
-}
-
-.circle-chart .gray {
-    stroke: #d8ded9;
-    stroke-dasharray: 95 440;
-    stroke-dashoffset: -305;
-}
-
-.circle-value {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    text-align: center;
-    font-size: 22px;
-    font-weight: bold;
-}
-
-/* BOTTOM SECTION */
-
-.bottom {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    gap: 10px;
-}
-
-.transactions {
-    overflow-x: auto;
-}
-
-.transactions h3,
-.budget h3 {
-    font-size: 14px;
-    margin-bottom: 18px;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: left;
-    min-width: 460px;
-}
-
-th {
-    font-size: 10px;
-    color: #7b8580;
-    padding: 10px 5px;
-}
-
-td {
-    font-size: 10px;
-    padding: 12px 5px;
-    border-top: 1px solid #f0f0f0;
-}
-
-.status {
-    background: #d9f1df;
-    color: #36834a;
-    border-radius: 10px;
-    padding: 4px 7px;
-}
-
-.pending {
-    background: #fff0d6;
-    color: #b77a20;
-}
-
-/* BUDGET */
-
-.budget-item {
-    margin: 20px 0;
-}
-
-.budget-info {
-    display: flex;
-    justify-content: space-between;
-    font-size: 11px;
-    margin-bottom: 9px;
-}
-
-.progress {
-    height: 12px;
-    background: #edf0ed;
-    border-radius: 3px;
-    overflow: hidden;
-}
-
-.progress span {
-    display: block;
-    height: 100%;
-}
-
-.green { background: #69a44e; width: 75%; }
-.orange { background: #f0b85e; width: 45%; }
-.teal { background: #6acbbb; width: 60%; }
-.purple { background: #a78ae6; width: 35%; }
-
-@media(max-width: 900px) {
-    .dashboard {
-        flex-direction: column;
-    }
-
-    .sidebar {
-        width: 100%;
-        border-right: none;
-        border-bottom: 1px solid #eee;
-    }
-
-    .nav {
-        display: flex;
-        flex-wrap: wrap;
-    }
-
-    .sidebar-bottom {
-        margin-top: 15px;
-    }
-
-    .stats {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .charts,
-    .bottom {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media(max-width: 550px) {
-    body {
-        padding: 8px;
-    }
-
-    .topbar {
-        flex-wrap: wrap;
-    }
-
-    .search {
-        width: 100%;
-    }
-
-    .stats {
-        grid-template-columns: 1fr 1fr;
-    }
-}
+:root{--ink:#17211f;--muted:#7d8985;--line:#e8eeeb;--green:#178b65;--green2:#dff4e9;--bg:#f3f7f5;--white:#fff;--shadow:0 8px 30px rgba(31,55,46,.06)}
+*{box-sizing:border-box}body{margin:0;background:#91b0a4;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);font-size:13px}
+button,input,select{font:inherit}button{cursor:pointer}
+.shell{max-width:1440px;min-height:calc(100vh - 44px);margin:22px auto;background:#f8faf9;border:7px solid #fff;border-radius:22px;display:grid;grid-template-columns:215px 1fr;overflow:hidden;box-shadow:0 15px 50px #34584b20}
+.sidebar{background:#fff;border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:18px}
+.brand{font-size:12px;font-weight:800;letter-spacing:1.1px;display:flex;align-items:center;gap:7px}.brand-mark{color:#6aaf84;font-size:18px}
+.workspace{background:#172c27;color:#fff;padding:13px;border-radius:10px;font-size:12px;line-height:1.6}.workspace small{color:#a9c1b7}
+.nav-label{font-size:9px;color:#929d98;letter-spacing:1px;margin:2px 8px 0}
+nav{display:grid;gap:4px}.nav-btn{border:0;background:transparent;color:#53615c;text-align:left;padding:10px 11px;border-radius:8px;display:flex;gap:10px;align-items:center;font-size:12px}.nav-btn:hover,.nav-btn.active{background:#e5f5ed;color:#13845f;font-weight:700}.nav-btn .ico{width:17px;text-align:center}
+.side-bottom{margin-top:auto}.profile{border-top:1px solid var(--line);padding-top:15px;display:flex;align-items:center;gap:9px}.avatar{width:29px;height:29px;border-radius:50%;background:#e8f4b6;display:grid;place-items:center;font-weight:800;color:#587a38}.profile small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+main{min-width:0;padding:17px 19px 20px;background:#f7f9f8}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.crumb{font-size:10px;color:#87928e}.page-title{font-size:17px;font-weight:750;margin-top:3px}.top-actions{display:flex;align-items:center;gap:9px}.search{width:220px;background:#f0f3f2;border:1px solid transparent;border-radius:8px;padding:9px 12px;outline:none}.search:focus{border-color:#83c6a6;background:#fff}.icon-btn,.soft-btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 10px;color:#52615b}.primary{background:#178b65;color:white;border:0;border-radius:8px;padding:9px 13px;font-weight:650}.primary:hover{background:#0e7553}
+.page{display:none}.page.active{display:block}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:11px}.card,.panel{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}.metric{padding:15px 16px;min-height:105px}.metric-head{display:flex;justify-content:space-between;color:#75827d;font-size:10px}.metric-value{font-size:23px;font-weight:750;letter-spacing:-.6px;margin:9px 0 5px}.positive{color:#16865e;font-size:10px}.muted{color:#89948f;font-size:10px}
+.middle{display:grid;grid-template-columns:1.55fr 1fr;gap:10px;margin-bottom:11px}.panel{padding:15px;min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.panel-title{font-size:12px;font-weight:750}.panel-sub{font-size:10px;color:var(--muted);margin-top:4px}.select{border:1px solid var(--line);background:#fff;border-radius:7px;padding:7px 9px;color:#59655f;font-size:10px}
+.chart-wrap{height:190px;position:relative}.chart-wrap canvas{width:100%;height:100%}.chart-legend{display:flex;justify-content:space-between;color:#87928e;font-size:10px;margin-top:4px}
+.insight{display:grid;grid-template-columns:1fr 150px;align-items:center;gap:6px}.insight-list{display:grid;gap:14px}.insight-list b{display:block;font-size:15px;margin-top:4px}.donut{width:142px;height:142px;border-radius:50%;background:conic-gradient(#ef83c7 0 24%,#e9b65d 24% 48%,#d8dfdc 48% 76%,#e5e9e7 76% 100%);display:grid;place-items:center;position:relative}.donut:before{content:"";position:absolute;inset:16px;background:#fff;border-radius:50%}.donut strong{position:relative;font-size:19px}
+.bottom{display:grid;grid-template-columns:1.6fr 1fr;gap:10px}.table-scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;color:#8a9690;font-size:9px;font-weight:650;padding:10px 7px;border-bottom:1px solid var(--line)}td{padding:11px 7px;border-bottom:1px solid #f0f3f1;font-size:10px}tr:last-child td{border-bottom:0}.status{padding:4px 7px;border-radius:20px;background:#e4f5eb;color:#16865e;font-size:9px}.status.pending{background:#fff2d9;color:#a87918}.amount{text-align:right;font-weight:650}.budget-row{display:grid;grid-template-columns:65px 1fr 70px;align-items:center;gap:10px;margin:18px 0;font-size:10px}.bar{height:11px;background:#edf0ef;border-radius:2px;overflow:hidden}.bar span{height:100%;display:block;background:#72b77b}.budget-row:nth-child(3) .bar span{background:#f1bd62}.budget-row:nth-child(4) .bar span{background:#70d2bc}.budget-row:nth-child(5) .bar span{background:#a68ae1}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:5px 0 14px}.section-head h2{font-size:17px;margin:0}.toolbar{display:flex;gap:8px;align-items:center}.field{padding:9px 10px;border:1px solid var(--line);border-radius:7px;background:#fff;outline:none;min-width:0}.data-panel{padding:12px 15px}.empty{padding:35px;text-align:center;color:var(--muted)}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.form-grid label{display:grid;gap:6px;color:#64716b;font-size:11px}.form-grid input,.form-grid select{width:100%;padding:10px;border:1px solid var(--line);border-radius:7px;background:#fff}.modal-backdrop{display:none;position:fixed;inset:0;background:#14251f70;align-items:center;justify-content:center;padding:20px;z-index:5}.modal-backdrop.show{display:flex}.modal{width:min(460px,100%);background:#fff;border-radius:14px;padding:20px;box-shadow:0 20px 70px #0003}.modal h3{margin:0 0 16px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}.toast{position:fixed;right:22px;bottom:22px;background:#17372d;color:#fff;padding:11px 16px;border-radius:9px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:900px){.shell{grid-template-columns:175px 1fr;margin:10px}.cards{grid-template-columns:repeat(2,1fr)}.middle,.bottom{grid-template-columns:1fr}.search{width:150px}}
+@media(max-width:620px){body{background:#f7f9f8}.shell{display:block;margin:0;border:0;border-radius:0;min-height:100vh}.sidebar{padding:12px;border-right:0;border-bottom:1px solid var(--line);gap:10px}.brand{display:none}.workspace{padding:8px 11px}.nav-label{display:none}nav{display:flex;overflow:auto;gap:5px}.nav-btn{white-space:nowrap;padding:9px}.side-bottom{display:none}main{padding:14px 11px}.topbar{align-items:flex-start}.top-actions{flex-wrap:wrap;justify-content:flex-end}.search{width:130px}.cards{gap:7px}.metric{padding:11px;min-height:94px}.metric-value{font-size:19px}.insight{grid-template-columns:1fr 125px}.donut{width:118px;height:118px}.donut:before{inset:14px}.form-grid{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
-
-<div class="dashboard">
-
-    <!-- SIDEBAR -->
-
-    <aside class="sidebar">
-
-        <div class="logo">✦ NORTH - STAR</div>
-
-        <div class="profile">
-            🟢 Northstar Studio
-            <br>
-            <small>Business workspace</small>
-        </div>
-
-        <h5>WORKSPACE</h5>
-
-        <div class="nav">
-            <a class="active" href="#">▦ Overview</a>
-            <a href="#">▤ Transactions</a>
-            <a href="#">▧ Invoices</a>
-            <a href="#">▤ Budgets</a>
-            <a href="#">♙ Accounts</a>
-            <a href="#">▤ Reports</a>
-        </div>
-
-        <div class="sidebar-bottom">
-            <p>⚙ Settings</p>
-            <p>ⓘ Help & support</p>
-            <hr>
-            <br>
-            <b>👤 Alex Carter</b>
-            <br>
-            <small>Workspace owner</small>
-        </div>
-
-    </aside>
-
-
-    <!-- MAIN -->
-
-    <main class="main">
-
-        <header class="topbar">
-
-            <div>
-                <div class="breadcrumb">WORKSPACE › Finance overview</div>
-                <h2>BUSINESS PRO</h2>
-                <small>Overview &nbsp; Cash flow &nbsp; Profit & Loss</small>
-            </div>
-
-            <input class="search" type="search"
-            placeholder="🔍 Search...">
-
-            <div class="top-actions">
-                <span>📅</span>
-                <span>🔔</span>
-                <span>Export</span>
-            </div>
-
-        </header>
-
-
-        <!-- STAT CARDS -->
-
-        <section class="stats">
-
-            <div class="stat-card">
-                <p>Total revenue ↗</p>
-                <h2>$128,500</h2>
-                <small>↗ 12.0% vs. $114,700 last month</small>
-            </div>
-
-            <div class="stat-card">
-                <p>Total expenses ↙</p>
-                <h2>$78,400</h2>
-                <small>↘ 4.6% vs. $82,200 last month</small>
-            </div>
-
-            <div class="stat-card">
-                <p>Net profit</p>
-                <h2>$50,100</h2>
-                <small>↗ 54.2% profit margin</small>
-            </div>
-
-            <div class="stat-card">
-                <p>Cash balance</p>
-                <h2>$118,600</h2>
-                <small>↗ Across 3 linked accounts</small>
-            </div>
-
-        </section>
-
-
-        <!-- CHARTS -->
-
-        <section class="charts">
-
-            <div class="panel">
-
-                <div class="panel-header">
-                    <h3>Revenue overview</h3>
-                    <select id="period">
-                        <option>Weekly</option>
-                        <option>Monthly</option>
-                        <option>Yearly</option>
-                    </select>
-                </div>
-
-                <div class="revenue-number">$50,100</div>
-
-                <div class="chart">
-
-                    <svg viewBox="0 0 500 190"
-                    preserveAspectRatio="none">
-
-                        <defs>
-                            <linearGradient id="pink"
-                            x1="0" y1="0" x2="0" y2="1">
-
-                                <stop offset="0%"
-                                stop-color="#e65ac0"
-                                stop-opacity=".85"/>
-
-                                <stop offset="100%"
-                                stop-color="#e65ac0"
-                                stop-opacity=".03"/>
-
-                            </linearGradient>
-                        </defs>
-
-                        <path
-                        d="M0 115
-                        L65 100
-                        L130 92
-                        L195 108
-                        L260 85
-                        L325 90
-                        L390 55
-                        L450 45
-                        L500 25
-                        L500 190
-                        L0 190 Z"
-                        fill="url(#pink)"/>
-
-                        <path
-                        d="M0 115
-                        L65 100
-                        L130 92
-                        L195 108
-                        L260 85
-                        L325 90
-                        L390 55
-                        L450 45
-                        L500 25"
-                        fill="none"
-                        stroke="#df65bf"
-                        stroke-width="3"/>
-
-                        <circle cx="390" cy="55"
-                        r="5" fill="#df65bf"/>
-
-                    </svg>
-
-                </div>
-
-                <div class="days">
-                    <span>Mon</span>
-                    <span>Tue</span>
-                    <span>Wed</span>
-                    <span>Thu</span>
-                    <span>Fri</span>
-                    <span>Sat</span>
-                    <span>Sun</span>
-                </div>
-
-            </div>
-
-
-            <!-- INSIGHTS -->
-
-            <div class="panel">
-
-                <div class="panel-header">
-                    <h3>Insight View and Success Rate</h3>
-                </div>
-
-                <div class="insight">
-
-                    <div class="insight-list">
-                        <p>● Payroll</p>
-                        <strong>$42,000</strong>
-
-                        <p>● Contractors</p>
-                        <strong>$16,400</strong>
-
-                        <p>● Software</p>
-                        <strong>$10,200</strong>
-
-                        <p>● Utilities</p>
-                        <strong>$9,800</strong>
-                    </div>
-
-                    <div class="circle-chart">
-
-                        <svg viewBox="0 0 160 160">
-
-                            <circle class="base"
-                            cx="80" cy="80" r="65"/>
-
-                            <circle class="pink"
-                            cx="80" cy="80" r="65"/>
-
-                            <circle class="orange"
-                            cx="80" cy="80" r="65"/>
-
-                            <circle class="gray"
-                            cx="80" cy="80" r="65"/>
-
-                        </svg>
-
-                        <div class="circle-value">
-                            $78.4k
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- TRANSACTIONS AND BUDGET -->
-
-        <section class="bottom">
-
-            <div class="panel transactions">
-
-                <h3>TRANSACTIONS</h3>
-
-                <table>
-
-                    <thead>
-                        <tr>
-                            <th>TRANSACTION</th>
-                            <th>DATE</th>
-                            <th>CATEGORY</th>
-                            <th>STATUS</th>
-                            <th>AMOUNT</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-
-                        <tr>
-                            <td>▤ Brand strategy - NV-1047</td>
-                            <td>Oct 31</td>
-                            <td>Client payment</td>
-                            <td><span class="status">Completed</span></td>
-                            <td>+$12,500</td>
-                        </tr>
-
-                        <tr>
-                            <td>▤ October salaries</td>
-                            <td>Oct 30</td>
-                            <td>Payroll</td>
-                            <td><span class="status">Completed</span></td>
-                            <td>-$42,000</td>
-                        </tr>
-
-                        <tr>
-                            <td>▤ Organization plan</td>
-                            <td>Oct 29</td>
-                            <td>Software</td>
-                            <td><span class="status">Completed</span></td>
-                            <td>-$2,400</td>
-                        </tr>
-
-                        <tr>
-                            <td>▤ Design retainer</td>
-                            <td>Oct 28</td>
-                            <td>Client payment</td>
-                            <td><span class="status">Completed</span></td>
-                            <td>+$8,000</td>
-                        </tr>
-
-                        <tr>
-                            <td>▤ Motion design</td>
-                            <td>Oct 27</td>
-                            <td>Contractors</td>
-                            <td><span class="status">Completed</span></td>
-                            <td>-$3,200</td>
-                        </tr>
-
-                        <tr>
-                            <td>▤ Business plan</td>
-                            <td>Oct 26</td>
-                            <td>Software</td>
-                            <td><span class="status pending">Pending</span></td>
-                            <td>-$180</td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-
-            <!-- BUDGET -->
-
-            <div class="panel budget">
-
-                <h3>BUDGET PERFORMANCE</h3>
-
-                <div class="budget-item">
-
-                    <div class="budget-info">
-                        <span>Operations</span>
-                        <b>$42.0K / $56.0K</b>
-                    </div>
-
-                    <div class="progress">
-                        <span class="green"></span>
-                    </div>
-
-                </div>
-
-
-                <div class="budget-item">
-
-                    <div class="budget-info">
-                        <span>Marketing</span>
-                        <b>$18.4K / $32.0K</b>
-                    </div>
-
-                    <div class="progress">
-                        <span class="orange"></span>
-                    </div>
-
-                </div>
-
-
-                <div class="budget-item">
-
-                    <div class="budget-info">
-                        <span>Technology</span>
-                        <b>$10.2K / $25.0K</b>
-                    </div>
-
-                    <div class="progress">
-                        <span class="teal"></span>
-                    </div>
-
-                </div>
-
-
-                <div class="budget-item">
-
-                    <div class="budget-info">
-                        <span>Other expenses</span>
-                        <b>$9.8K / $20.0K</b>
-                    </div>
-
-                    <div class="progress">
-                        <span class="purple"></span>
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-    </main>
-
+<div class="shell">
+<aside class="sidebar">
+ <div class="brand"><span class="brand-mark">✧</span> NORTH - STAR</div>
+ <div class="workspace"><b>🟩 Northstar Studio</b><br><small>Business workspace</small></div>
+ <div class="nav-label">WORKSPACE</div>
+ <nav id="navigation">
+  <button class="nav-btn active" data-page="overview"><span class="ico">▦</span>Overview</button>
+  <button class="nav-btn" data-page="transactions"><span class="ico">⇄</span>Transactions</button>
+  <button class="nav-btn" data-page="invoices"><span class="ico">▤</span>Invoices</button>
+  <button class="nav-btn" data-page="budgets"><span class="ico">▥</span>Budgets</button>
+  <button class="nav-btn" data-page="accounts"><span class="ico">▣</span>Accounts</button>
+  <button class="nav-btn" data-page="reports"><span class="ico">▥</span>Reports</button>
+ </nav>
+ <div class="side-bottom">
+  <button class="nav-btn" data-page="settings"><span class="ico">⚙</span>Settings</button>
+  <button class="nav-btn" data-page="help"><span class="ico">?</span>Help & support</button>
+  <div class="profile"><div class="avatar">AC</div><div><b>Alex Carter</b><small>Workspace owner</small></div></div>
+ </div>
+</aside>
+<main>
+ <header class="topbar">
+  <div><div class="crumb">Workspace &nbsp;›&nbsp; Finance overview</div><div class="page-title" id="pageTitle">BUSINESS PRO</div></div>
+  <div class="top-actions"><input class="search" id="globalSearch" placeholder="⌕  Search anything..."><button class="icon-btn" title="Notifications">♧</button><button class="soft-btn" id="exportBtn">↧ Export</button></div>
+ </header>
+ <section class="page active" id="page-overview">
+  <div class="cards">
+   <div class="card metric"><div class="metric-head">Total revenue <span>↗</span></div><div class="metric-value" id="revenue">$128,500</div><div class="positive">↗ 12.0% <span class="muted">vs. last month</span></div></div>
+   <div class="card metric"><div class="metric-head">Total expenses <span>↙</span></div><div class="metric-value" id="expenses">$78,400</div><div class="positive">↘ 4.6% <span class="muted">vs. last month</span></div></div>
+   <div class="card metric"><div class="metric-head">Net profit <span>⌁</span></div><div class="metric-value" id="profit">$50,100</div><div class="positive">↗ 24.2% <span class="muted">profit margin</span></div></div>
+   <div class="card metric"><div class="metric-head">Cash balance <span>▣</span></div><div class="metric-value">$118,600</div><div class="positive">Across 3 linked accounts</div></div>
+  </div>
+  <div class="middle">
+   <div class="panel"><div class="panel-head"><div><div class="panel-title">Cash flow</div><div class="panel-sub">Revenue and expenses over time</div></div><select class="select" id="chartPeriod"><option>Weekly</option><option>Monthly</option></select></div><div class="chart-wrap"><canvas id="cashChart"></canvas></div><div class="chart-legend"><span>● Revenue</span><span>● Expenses</span><span>Mon &nbsp; Tue &nbsp; Wed &nbsp; Thu &nbsp; Fri &nbsp; Sat &nbsp; Sun</span></div></div>
+   <div class="panel"><div class="panel-head"><div><div class="panel-title">Insight view and success rate</div><div class="panel-sub">Your financial snapshot</div></div><span>⌁</span></div><div class="insight"><div class="insight-list"><div><span class="muted">Payroll</span><b>$42,000</b></div><div><span class="muted">Contractors</span><b>$16,400</b></div><div><span class="muted">Software</span><b>$10,200</b></div><div><span class="muted">Supplies</span><b>$9,800</b></div></div><div class="donut"><strong>$78.4k</strong></div></div></div>
+  </div>
+  <div class="bottom">
+   <div class="panel"><div class="panel-head"><div class="panel-title">Recent transactions</div><button class="soft-btn" onclick="showPage('transactions')">View all →</button></div><div class="table-scroll"><table><thead><tr><th>TRANSACTION</th><th>DATE</th><th>CATEGORY</th><th>STATUS</th><th class="amount">AMOUNT</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
+   <div class="panel"><div class="panel-head"><div><div class="panel-title">Budget performance</div><div class="panel-sub">Monthly budget usage</div></div><b>Nov 2026</b></div><div id="budgetBars"></div></div>
+  </div>
+ </section>
+ <section class="page" id="page-transactions"><div class="section-head"><h2>Transactions</h2><div class="toolbar"><button class="primary" onclick="openModal('transaction')">＋ Add transaction</button></div></div><div class="panel data-panel"><div class="toolbar" style="margin-bottom:12px"><input class="field" id="transactionFilter" placeholder="Filter transactions..."></div><div class="table-scroll"><table><thead><tr><th>DESCRIPTION</th><th>DATE</th><th>CATEGORY</th><th>STATUS</th><th class="amount">AMOUNT</th><th></th></tr></thead><tbody id="transactionRows"></tbody></table></div></div></section>
+ <section class="page" id="page-invoices"><div class="section-head"><h2>Invoices</h2><button class="primary" onclick="openModal('invoice')">＋ Create invoice</button></div><div class="panel data-panel"><div class="table-scroll"><table><thead><tr><th>INVOICE</th><th>CLIENT</th><th>ISSUED</th><th>DUE DATE</th><th>STATUS</th><th class="amount">TOTAL</th><th></th></tr></thead><tbody id="invoiceRows"></tbody></table></div></div></section>
+ <section class="page" id="page-budgets"><div class="section-head"><h2>Budgets</h2><button class="primary" onclick="openModal('budget')">＋ Add budget</button></div><div class="cards" id="budgetCards"></div><div class="panel"><div class="panel-title">Budget usage</div><div id="budgetDetail"></div></div></section>
+ <section class="page" id="page-accounts"><div class="section-head"><h2>Accounts</h2><button class="primary" onclick="toast('Account linking is a backend feature. This demo uses sample accounts.')">＋ Connect account</button></div><div class="cards"><div class="card metric"><div class="metric-head">Business checking</div><div class="metric-value">$72,450</div><div class="positive">● Connected</div></div><div class="card metric"><div class="metric-head">Savings</div><div class="metric-value">$38,900</div><div class="positive">● Connected</div></div><div class="card metric"><div class="metric-head">Reserve account</div><div class="metric-value">$7,250</div><div class="positive">● Connected</div></div><div class="card metric"><div class="metric-head">Total balance</div><div class="metric-value">$118,600</div><div class="muted">Across 3 accounts</div></div></div></section>
+ <section class="page" id="page-reports"><div class="section-head"><h2>Reports</h2><button class="primary" onclick="exportCSV()">↧ Export report</button></div><div class="cards"><div class="card metric"><div class="metric-head">Income</div><div class="metric-value">$128,500</div><div class="positive">This period</div></div><div class="card metric"><div class="metric-head">Expenses</div><div class="metric-value">$78,400</div><div class="muted">This period</div></div><div class="card metric"><div class="metric-head">Net income</div><div class="metric-value">$50,100</div><div class="positive">39% margin</div></div><div class="card metric"><div class="metric-head">Invoices paid</div><div class="metric-value" id="paidCount">12</div><div class="muted">Current period</div></div></div><div class="panel"><div class="panel-title">Financial overview</div><div class="chart-wrap"><canvas id="reportChart"></canvas></div></div></section>
+ <section class="page" id="page-settings"><div class="section-head"><h2>Settings</h2></div><div class="panel"><div class="form-grid"><label>Workspace name<input id="workspaceName" value="Northstar Studio"></label><label>Currency<select id="currency"><option>USD ($)</option><option>PKR (₨)</option><option>EUR (€)</option></select></label><label>Display name<input value="Alex Carter"></label><label>Email notifications<select><option>Enabled</option><option>Disabled</option></select></label></div><div style="margin-top:18px"><button class="primary" onclick="saveSettings()">Save settings</button></div></div></section>
+ <section class="page" id="page-help"><div class="section-head"><h2>Help & support</h2></div><div class="panel"><h3>Welcome to Northstar</h3><p class="muted">This frontend demo lets you explore dashboard pages, add and manage sample records, and export transaction data.</p><p>For help, contact support@example.com.</p></div></section>
+</main>
 </div>
-
-
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><h3 id="modalTitle">Add item</h3><form id="entryForm"><div class="form-grid" id="modalFields"></div><div class="modal-actions"><button type="button" class="soft-btn" onclick="closeModal()">Cancel</button><button class="primary" type="submit">Save</button></div></form></div></div>
+<div class="toast" id="toast"></div>
 <script>
-
-// Sidebar navigation
-
-const links = document.querySelectorAll(".nav a");
-
-links.forEach(link => {
-
-    link.addEventListener("click", function(e) {
-
-        e.preventDefault();
-
-        links.forEach(item => {
-            item.classList.remove("active");
-        });
-
-        this.classList.add("active");
-
-    });
-
-});
-
-
-// Search functionality
-
-const search = document.querySelector(".search");
-
-search.addEventListener("input", function() {
-
-    const value = this.value.toLowerCase();
-
-    document.querySelectorAll("tbody tr").forEach(row => {
-
-        row.style.display =
-        row.innerText.toLowerCase().includes(value)
-        ? ""
-        : "none";
-
-    });
-
-});
-
-
-// Period selection
-
-document.getElementById("period")
-.addEventListener("change", function() {
-
-    console.log("Selected period:", this.value);
-
-});
-
+const initialTransactions=[
+ {id:1,description:"Brand strategy - INV-1047",date:"Oct 31",category:"Client payment",status:"Completed",amount:12500},
+ {id:2,description:"October salaries - 3 employees",date:"Oct 30",category:"Payroll",status:"Completed",amount:-42000},
+ {id:3,description:"Organization plan - Annual",date:"Oct 29",category:"Software",status:"Completed",amount:-2400},
+ {id:4,description:"Design retainer - INV-1047",date:"Oct 28",category:"Client payment",status:"Completed",amount:8000},
+ {id:5,description:"Motion design - INV-032",date:"Oct 28",category:"Contractors",status:"Completed",amount:-3200},
+ {id:6,description:"Business plan - November",date:"Oct 31",category:"Software",status:"Pending",amount:-180}
+];
+const initialInvoices=[
+ {id:"INV-1047",client:"Northstar Creative",issued:"Oct 28",due:"Nov 15",status:"Paid",total:12500},
+ {id:"INV-1048",client:"Bright Studio",issued:"Oct 30",due:"Nov 18",status:"Pending",total:8400},
+ {id:"INV-1049",client:"Pixel Works",issued:"Nov 01",due:"Nov 20",status:"Overdue",total:3200}
+];
+let transactions=JSON.parse(localStorage.getItem("ns_transactions")||"null")||initialTransactions;
+let invoices=JSON.parse(localStorage.getItem("ns_invoices")||"null")||initialInvoices;
+let budgets=JSON.parse(localStorage.getItem("ns_budgets")||"null")||[
+ {name:"Operations",spent:42000,total:65000},{name:"Marketing",spent:16400,total:30000},{name:"Software",spent:10200,total:25000},{name:"Supplies",spent:9800,total:15000}
+];
+let modalType="";
+const money=n=>(n<0?"-$":"$")+Math.abs(n).toLocaleString("en-US");
+function persist(){localStorage.setItem("ns_transactions",JSON.stringify(transactions));localStorage.setItem("ns_invoices",JSON.stringify(invoices));localStorage.setItem("ns_budgets",JSON.stringify(budgets))}
+function toast(msg){let el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2300)}
+function showPage(name){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById("page-"+name).classList.add("active");document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===name));document.getElementById("pageTitle").textContent=name==="overview"?"BUSINESS PRO":name.toUpperCase();if(name==="reports")drawChart("reportChart");}
+document.getElementById("navigation").addEventListener("click",e=>{let b=e.target.closest("[data-page]");if(b)showPage(b.dataset.page)});
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function transactionRow(t,actions=false){return `<tr><td>${escapeHtml(t.description)}</td><td>${t.date}</td><td>${escapeHtml(t.category)}</td><td><span class="status ${t.status==="Pending"?"pending":""}">${t.status}</span></td><td class="amount">${money(t.amount)}</td>${actions?`<td><button class="soft-btn" onclick="deleteTransaction(${t.id})">Delete</button></td>`:""}</tr>`}
+function render(){document.getElementById("recentRows").innerHTML=transactions.slice(0,6).map(t=>transactionRow(t)).join("");document.getElementById("transactionRows").innerHTML=transactions.map(t=>transactionRow(t,true)).join("");document.getElementById("invoiceRows").innerHTML=invoices.map(i=>`<tr><td><b>${i.id}</b></td><td>${escapeHtml(i.client)}</td><td>${i.issued}</td><td>${i.due}</td><td><span class="status ${i.status!=="Paid"?"pending":""}">${i.status}</span></td><td class="amount">${money(i.total)}</td><td><button class="soft-btn" onclick="deleteInvoice('${i.id}')">Delete</button></td></tr>`).join("");document.getElementById("budgetBars").innerHTML=budgets.map(b=>budgetBar(b)).join("");document.getElementById("budgetCards").innerHTML=budgets.map(b=>`<div class="card metric"><div class="metric-head">${escapeHtml(b.name)}</div><div class="metric-value">${money(b.spent)}</div><div class="muted">of ${money(b.total)} budget</div></div>`).join("");document.getElementById("budgetDetail").innerHTML=budgets.map(b=>budgetBar(b)).join("");let rev=transactions.filter(t=>t.amount>0).reduce((s,t)=>s+t.amount,0),exp=Math.abs(transactions.filter(t=>t.amount<0).reduce((s,t)=>s+t.amount,0));document.getElementById("revenue").textContent=money(128500+rev-20500);document.getElementById("expenses").textContent=money(78400+exp-47800);document.getElementById("profit").textContent=money((128500+rev-20500)-(78400+exp-47800));document.getElementById("paidCount").textContent=invoices.filter(i=>i.status==="Paid").length;persist()}
+function budgetBar(b){let pct=Math.min(100,Math.round(b.spent/b.total*100));return `<div class="budget-row"><b>${escapeHtml(b.name)}</b><div class="bar"><span style="width:${pct}%"></span></div><span>${money(b.spent)} / ${money(b.total)}</span></div>`}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function deleteTransaction(id){transactions=transactions.filter(t=>t.id!==id);render();toast("Transaction deleted")}
+function deleteInvoice(id){invoices=invoices.filter(i=>i.id!==id);render();toast("Invoice deleted")}
+function openModal(type){modalType=type;let fields={transaction:[["description","Description","text"],["date","Date","text"],["category","Category","text"],["status","Status","select"],["amount","Amount (use negative for expense)","number"]],invoice:[["client","Client name","text"],["issued","Issue date","text"],["due","Due date","text"],["total","Invoice total","number"]],budget:[["name","Budget name","text"],["spent","Amount spent","number"],["total","Total budget","number"]]};document.getElementById("modalTitle").textContent=type==="transaction"?"Add transaction":type==="invoice"?"Create invoice":"Add budget";document.getElementById("modalFields").innerHTML=fields[type].map(f=>`<label>${f[1]}${f[2]==="select"?`<select name="${f[0]}"><option>Completed</option><option>Pending</option></select>`:`<input name="${f[0]}" type="${f[2]}" ${f[0]==="amount"||f[0]==="total"||f[0]==="spent"?"step=0.01":""} required>`}</label>`).join("");document.getElementById("modalBackdrop").classList.add("show")}
+function closeModal(){document.getElementById("modalBackdrop").classList.remove("show")}
+document.getElementById("entryForm").addEventListener("submit",e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));if(modalType==="transaction")transactions.unshift({id:Date.now(),description:d.description,date:d.date,category:d.category,status:d.status,amount:Number(d.amount)});if(modalType==="invoice")invoices.unshift({id:"INV-"+(1050+invoices.length),client:d.client,issued:d.issued,due:d.due,status:"Pending",total:Number(d.total)});if(modalType==="budget")budgets.push({name:d.name,spent:Number(d.spent),total:Number(d.total)});closeModal();render();toast("Saved successfully")});
+document.getElementById("transactionFilter").addEventListener("input",e=>{let q=e.target.value.toLowerCase();document.getElementById("transactionRows").innerHTML=transactions.filter(t=>(t.description+" "+t.category+" "+t.status).toLowerCase().includes(q)).map(t=>transactionRow(t,true)).join("")});
+document.getElementById("globalSearch").addEventListener("input",e=>{let q=e.target.value.toLowerCase();if(!q)return;showPage("transactions");document.getElementById("transactionFilter").value=q;document.getElementById("transactionFilter").dispatchEvent(new Event("input"))});
+function exportCSV(){let rows=[["Description","Date","Category","Status","Amount"],...transactions.map(t=>[t.description,t.date,t.category,t.status,t.amount])];let csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="northstar-transactions.csv";a.click();URL.revokeObjectURL(a.href);toast("CSV exported")}
+document.getElementById("exportBtn").addEventListener("click",exportCSV);
+function saveSettings(){let name=document.getElementById("workspaceName").value;document.querySelector(".workspace b").textContent="🟩 "+name;localStorage.setItem("ns_workspace",name);toast("Settings saved")}
+function drawChart(id){let c=document.getElementById(id);if(!c)return;let rect=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1;c.width=rect.width*dpr;c.height=rect.height*dpr;let x=c.getContext("2d");x.scale(dpr,dpr);let w=rect.width,h=rect.height;let vals=[48,54,49,57,53,64,72];x.strokeStyle="#edf1ef";x.lineWidth=1;for(let i=1;i<5;i++){let y=i*h/5;x.beginPath();x.moveTo(0,y);x.lineTo(w,y);x.stroke()}function line(data,color,fill){x.beginPath();data.forEach((v,i)=>{let px=i*w/(data.length-1),py=h-15-v/85*(h-35);i?x.lineTo(px,py):x.moveTo(px,py)});if(fill){x.lineTo(w,h);x.lineTo(0,h);x.closePath();let g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,"#ed8bcf99");g.addColorStop(1,"#ed8bcf00");x.fillStyle=g;x.fill()}else{x.strokeStyle=color;x.lineWidth=2.5;x.stroke()}}line(vals,"#e779c4",true);line([30,35,32,39,37,42,45],"#65b58a",false)}
+window.addEventListener("resize",()=>{drawChart("cashChart");if(document.getElementById("page-reports").classList.contains("active"))drawChart("reportChart")});
+document.getElementById("chartPeriod").addEventListener("change",e=>{toast("Showing "+e.target.value.toLowerCase()+" cash flow");drawChart("cashChart")});
+if(localStorage.getItem("ns_workspace"))document.querySelector(".workspace b").textContent="🟩 "+localStorage.getItem("ns_workspace");
+render();drawChart("cashChart");
 </script>
-
 </body>
 </html>
